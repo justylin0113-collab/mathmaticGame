@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>數學小遊戲</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+
+        .game-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        #question {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        #answerInput {
+            padding: 10px;
+            font-size: 1.2em;
+            width: 80%;
+            margin-bottom: 15px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 1.1em;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #feedback {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .correct {
+            color: #28a745; /* 綠色 */
+        }
+
+        .incorrect {
+            color: #dc3545; /* 紅色 */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>加法練習</h1>
+        <div id="question"></div>
+        <input type="number" id="answerInput" placeholder="請輸入答案" autofocus>
+        <button onclick="checkAnswer()">提交答案</button>
+        <div id="feedback"></div>
+    </div>
+
+    <script>
+        let num1, num2;
+        let correctAnswer;
+
+        /**
+         * 生成一個介於 min (包含) 和 max (包含) 之間隨機整數的函數
+         */
+        function getRandomInt(min, max) {
+            min = Math.ceil(min);
+            max = Math.floor(max);
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        /**
+         * 生成新的數學問題
+         */
+        function generateQuestion() {
+            // 生成介於 1 到 10 之間的兩個隨機數
+            num1 = getRandomInt(1, 10);
+            num2 = getRandomInt(1, 10);
+            correctAnswer = num1 + num2;
+
+            // 顯示問題
+            document.getElementById('question').textContent = `${num1} + ${num2} = ?`;
+            
+            // 清空輸入框和回饋訊息
+            document.getElementById('answerInput').value = '';
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('answerInput').focus(); // 讓輸入框自動聚焦
+        }
+
+        /**
+         * 檢查使用者答案
+         */
+        function checkAnswer() {
+            const userAnswer = parseInt(document.getElementById('answerInput').value);
+            const feedbackElement = document.getElementById('feedback');
+
+            if (isNaN(userAnswer)) {
+                feedbackElement.textContent = "請輸入一個數字！";
+                feedbackElement.className = 'incorrect';
+                return;
+            }
+
+            if (userAnswer === correctAnswer) {
+                feedbackElement.textContent = "✅ 答對了！太棒了！";
+                feedbackElement.className = 'correct';
+                // 延遲一段時間後生成新問題
+                setTimeout(generateQuestion, 1500); 
+            } else {
+                feedbackElement.textContent = `❌ 答錯了！正確答案是 ${correctAnswer}。`;
+                feedbackElement.className = 'incorrect';
+                // 延遲一段時間後生成新問題 (您也可以選擇讓使用者再試一次)
+                setTimeout(generateQuestion, 2000); 
+            }
+        }
+
+        // 頁面加載完成後，立即生成第一個問題
+        window.onload = generateQuestion;
+    </script>
+
+</body>
+</html>
